@@ -36,7 +36,7 @@ How to implement: generating otp
 
 ### ## # # Steps to generate otp
 1. Generate a 6 digit otp,create date object on when it was created.
-2. Insert to otp table, `<uid> , mobile_number, country_code, otp, expiresAt, createdOn.
+2. Insert to otp table, <uid> , mobile_number, country_code, otp, expiresAt, createdOn.
 3. Return response uid and expiresAt.
 
 Negative test scenarios:
