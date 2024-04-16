@@ -4,6 +4,18 @@ Tech Stack : NodeJS + Typescript + postgresql
 
 Task : to verify if the user is authorized with phone number using OTP
 
+
+Positive test scenarios:
+1. Successful otp generation.
+2. otp verified.
+3. OTP is not modified and no one can see it except the authorized user.
+4. Errors are handled and necessary details are provided to user.
+
+Negative test scenarios:
+1. Invalid otp.
+2. Expired otp.
+3. user is trying to get otp repeatedly.
+4. Database connectivity failed or unable to get required data from database.
 How to implement:
 * Generation of otp
 1. `router.post('/v1/otp/generate', async (req: Request, res: Response) => {
@@ -61,9 +73,10 @@ database part
   `PRIMARY KEY (uid)`
 `); `
 
-* to insert: `await userInfo.create({
+* to insert: `await authenticationDetails.create({
       countryCode,
       phoneNumber,
+      expiresAt,
       otp,
       uId
     });`
