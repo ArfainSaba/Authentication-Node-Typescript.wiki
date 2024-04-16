@@ -1,30 +1,25 @@
 Welcome to the Authentication-Node-Typescript wiki!
 
-Tech Stack : NodeJS + Typescript + postgresql
 
-Task : to verify if the user is authorized with phone number using OTP
+Task : to verify phone number using OTP
 
 
 Positive test scenarios:
 1. Successful otp generation.
 2. otp verified.
-3. OTP is not modified and no one can see it except the authorized user.
-4. Errors are handled and necessary details are provided to user.
+3. Invalid request sent(invalid mobile number or country code).
+4. OTP is not modified and no one can see it except the authorized user.
+5. Errors are handled and necessary details are provided to user.
 
-Negative test scenarios:
-1. Invalid otp.
-2. Expired otp.
-3. user is trying to get otp repeatedly.
-4. Database connectivity failed or unable to get required data from database.
-How to implement:
-* Generation of otp
-1. `router.post('/v1/otp/generate', async (req: Request, res: Response) => {
-  const { countryCode, phoneNumber } = req.body;
+
+How to implement: generating otp
+*  post /v1/otp/generate
+  
+request: `{
+  "countryCode": "1",
+  "phoneNumber": "1234567890"
 }`
-
-   `content type: application/json`
-   `content-length: 6`
-   otp: random 6 digit number (store in table)
+response: 
 
 
 * Send otp using twilio
@@ -42,8 +37,38 @@ How to implement:
   "countryCode": "1",
   "phoneNumber": "1234567890"
 }`
-* response: `res.status(200).json({message:"otp sent successfully"})`
+* response: 200: {
+uuid: "<>",
+expiresAt: "",
+message: "success"
 
+}
+400{
+message: "invalid request"
+}
+500{
+message: "check your connection with database"
+}
+
+# # ## ### ## # Steps to generate otp
+1. Generate a 6 digit otp,create date object on when it was created.
+2. Insert to otp table, `<uuid> , mobile_number, country_code, otp, expiresAt, createdOn.
+3. Return response uuid and expiresAt.
+
+Negative test scenarios:
+1. Invalid otp.
+2. Expired otp.
+3. user is trying to get otp repeatedly.
+4. Database connectivity failed or unable to insert data to database.
+
+How to implement regenerating otp
+
+* get v1/otp/regerate/{uuid}
+request : ``
+
+### ## # # Steps to regenerate otp
+
+ 
 if failed to enter the proper otp:  `res.status(400).json({ message: 'OTP sent not sent' });`
 
 `if (currentTime > otpExpirationTime) {`
