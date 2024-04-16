@@ -59,11 +59,11 @@ database part
   `PRIMARY KEY (uid)`
 `); `
 
-*to insert: `await userInfo.create({
+* to insert: `await userInfo.create({
       countryCode,
       phoneNumber,
       otp,
-      uId, 
+      uId
     });`
 
 
