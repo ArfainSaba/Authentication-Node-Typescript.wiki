@@ -31,6 +31,7 @@ How to implement:
   "phoneNumber": "1234567890"
 }`
 * response: `res.status(200).json({message:"otp sent successfully"})`
+
 if failed to enter the proper otp:  `res.status(400).json({ message: 'OTP sent not sent' });`
 
 `if (currentTime > otpExpirationTime) {`
