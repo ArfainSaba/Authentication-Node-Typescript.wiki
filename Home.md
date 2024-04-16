@@ -55,6 +55,7 @@ database part
 `CREATE TABLE userInfo(`
    `uid VARCHAR,contact_num NUMBER NOT NULL,`
    `country_code VARCHAR`
+`expiresAt date`
 
  `=`
   `PRIMARY KEY (uid)`
