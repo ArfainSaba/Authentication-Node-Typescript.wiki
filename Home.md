@@ -37,7 +37,7 @@ if failed to enter the proper otp:  `res.status(400).json({ message: 'OTP sent n
       `return res.status(400).json({ status: 'error', message: 'OTP has expired' });`
     `}`
    - if session expired give option to regerate
-   - if session not expiered disable the regenerate option
+   - if session is not expired disable the regenerate option
 
 * 2.regenerate: get request
               v1/otp/regerate/{uuid}
@@ -45,20 +45,21 @@ if failed to enter the proper otp:  `res.status(400).json({ message: 'OTP sent n
 - update createdAt: `userInfo.createdAt= new Date();
                     userInfo.save();
 `
-               * send otp with same steps
+* send otp with same steps
 
 
 
 database part
-CREATE TABLE userInfo(
-   uid VARCHAR,contact_num NUMBER NOT NULL,
-   country_code VARCHAR
+* create table
+`CREATE TABLE userInfo(`
+   `uid VARCHAR,contact_num NUMBER NOT NULL,`
+   `country_code VARCHAR`
 
- =
-  PRIMARY KEY (uid)
-); 
+ `=`
+  `PRIMARY KEY (uid)`
+`); `
 
-to insert: `await userInfo.create({
+*to insert: `await userInfo.create({
       countryCode,
       phoneNumber,
       otp,
