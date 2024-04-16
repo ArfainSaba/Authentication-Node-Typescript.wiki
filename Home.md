@@ -18,20 +18,20 @@ How to implement: generating otp
   "countryCode": "1",
   "phoneNumber": "1234567890"
 }`
-* response: 200: {
-uuid: "<>",
-expiresAt: "",
-message: "success"
+* response: 200: `{`
+`uuid: "<>",`
+`expiresAt: "",`
+`message: "success"`
 
-}
-400{
-message: "invalid request"
-}
-500{
-message: "check your connection with database"
-}
+`}`
+400`{`
+`message: "invalid request"`
+`}`
+500`{`
+`message: "check your connection with database"`
+`}`
 
-# # ## ### ## # Steps to generate otp
+# # ## ### Steps to generate otp
 1. Generate a 6 digit otp,create date object on when it was created.
 2. Insert to otp table, `<uuid> , mobile_number, country_code, otp, expiresAt, createdOn.
 3. Return response uuid and expiresAt.
@@ -61,12 +61,12 @@ response:
 `uuid:""`
 `}`
 
-400{
-message: "invalid id"
-}
-500 {
-message: "unable to get data"
-}
+400`{`
+`message: "invalid id"`
+`}`
+500 `{`
+`message: "unable to get data"`
+`}`
 
 
 ### ## # # Steps to regenerate otp
