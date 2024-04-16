@@ -20,7 +20,7 @@ How to implement: generating otp
 }`
 
 * response: 200: `{`
-`uuid: "<>",`
+`uid: "<>",`
 `expiresAt: "",`
 `message: "success"`
 
@@ -36,8 +36,8 @@ How to implement: generating otp
 
 ### ## # # Steps to generate otp
 1. Generate a 6 digit otp,create date object on when it was created.
-2. Insert to otp table, `<uuid> , mobile_number, country_code, otp, expiresAt, createdOn.
-3. Return response uuid and expiresAt.
+2. Insert to otp table, `<uid> , mobile_number, country_code, otp, expiresAt, createdOn.
+3. Return response uid and expiresAt.
 
 Negative test scenarios:
 1. Invalid otp.
@@ -52,7 +52,7 @@ positive test scenarios:
 1. Fetch data successfully.
 2. Errors handled and proper details displayed to user.
 
-* get v1/otp/regerate/{uuid}
+* get v1/otp/regerate/{uid}
 request : `{}`
 
 response:
@@ -61,7 +61,7 @@ response:
 `phoneNumber:"",`
 `createdAt:"",`
 `expiresAt:"",`
-`uuid:""`
+`uid:""`
 `}`
 
 400`{`
@@ -95,7 +95,7 @@ database part
   `PRIMARY KEY (uid)`
 `); `
 
-* to insert: `INSERT INTO otpDetails(uid,contact_num,countryCode,expiresAt,createdAt) VALUES(uuid,4787938081, +91,2024-04-16-17-45-33,2024-04-16-17-50-33) `
+* to insert: `INSERT INTO otpDetails(uid,contact_num,countryCode,expiresAt,createdAt) VALUES(uid,4787938081, +91,2024-04-16-17-45-33,2024-04-16-17-50-33) `
 
 
 
