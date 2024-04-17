@@ -66,8 +66,6 @@ response:
 200 
 ```
 {
-"countryCode":"",
-"phoneNumber":"",
 "createdAt":"",
 "expiresAt":"",
 "id":""
