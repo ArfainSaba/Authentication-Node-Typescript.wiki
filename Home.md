@@ -97,6 +97,55 @@ Negative test scenarios:
 1. error in getting data from the database.
 2. unable to insert data to database.
 
+## OTP Verification API
+### ## # # Steps to verify otp
+
+Positive test scenarios
+1. Valid ID.
+2. Valid Contact number.
+3. Valid Otp.
+
+post v1/otp/verify
+
+```
+{
+"otp": 792019,
+"id": "8499e9de-70dd-4535-813d-f89ee58f4f1b"
+}
+```
+
+Response : 200
+```
+{
+message: "otp is valid"
+}
+
+```
+400
+
+```
+{
+message: "invalid otp entered"
+}
+```
+404
+```
+{
+message: "invalid otp id"
+}
+```
+
+### ## # # Steps to generate otp
+1. Check in otp and id obtained are valid.
+2. If any row with particular id exists, procees else throw error.
+3. Based on the mobile number and the id find the row from the db and check if both the entered otp and the otp stored in the db are same.
+4. If same show "verified".
+5. else otp mismatch.
+
+**Negative test scenarios:**
+1. Invalid otp id.
+2. Invalid otp entered.
+3. Database connectivity error.
 
 database part
 * create table
